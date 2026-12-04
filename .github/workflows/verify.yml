@@ -1,0 +1,21 @@
+name: verify
+
+# 検査の入口 scripts/verify.sh を走らせる。手元の pre-push を通らなかった push をここで拾う。
+# 土台として配るので、scripts/verify.sh がないリポジトリでは何もしない。
+on:
+  pull_request:
+  push:
+    # 既定ブランチが master のリポジトリもある
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - if: hashFiles('scripts/verify.sh') != ''
+        run: bash scripts/verify.sh

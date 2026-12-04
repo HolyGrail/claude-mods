@@ -124,3 +124,11 @@ Add regression coverage for changed behavior, especially session restarts, store
 Follow history with short English imperative subjects, such as `Share readings through a key per session`. Use commit bodies to explain non-obvious behavior or tradeoffs.
 
 PRs should describe the problem, resulting behavior, and validation performed. Link relevant issues when available; include screenshots or terminal examples for visible changes. Update both plugin READMEs (`README.md` and `README.ja.md`) when behavior or limitations change.
+
+# このプロジェクトについて
+
+- Claude Code plugins (mods) that run on the early-access mod runtime; each lives in `plugins/<name>/` and is listed in `.claude-plugin/marketplace.json`.
+- Layout, commands, the runtime API and testing are in the sections above: Project Structure, Build/Test, The Claude Code Mod Runtime and Testing Guidelines.
+- No build step: check each plugin from its directory with `claude plugin test`, `claude plugin validate .` and `npx -y -p typescript tsc -p .`.
+- Take care with `$.store`: every session on the machine shares it, so writes need a key per session or a protocol of their own.
+- Put detailed specs for a project under `docs/`. If they hold secrets, keep them out of git with `.gitignore`.

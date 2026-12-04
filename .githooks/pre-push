@@ -1,0 +1,4 @@
+#!/bin/sh
+# push の前に検査の入口を走らせる。土台として配るので、scripts/verify.sh がないリポジトリでは何もしない。
+[ -f scripts/verify.sh ] || exit 0
+exec bash scripts/verify.sh

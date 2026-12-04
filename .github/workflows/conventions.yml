@@ -1,0 +1,50 @@
+name: conventions
+
+# Issue、PR、main のコミット、tag を philtzjp の規約で検査する。
+# 検査器は philtzjp/organizer-bot、規約は philtzjp/.github から取る。どちらも公開リポジトリ。
+# 検査器は token を持って動くコードなので、コミットの SHA で固定する。上げるときは CHECKER_SHA を書き換える。
+# 規約はデータなので main に追従させる。
+# リポジトリに .github/conventions.yml があれば、そちらを使う。
+# PR の途中のコミットは squash で main に残らないので、PR ではタイトルと本文だけを見る。
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  issues:
+    types: [opened, edited]
+  push:
+    # 既定ブランチが master のリポジトリもある
+    branches: [main, master]
+    tags: ["**"]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  conventions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: .github/conventions.yml
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - name: 検査器と規約を取り出す
+        env:
+          CHECKER_SHA: 20003e1cf672b74b1d4c048d83f185ecaa045216
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://raw.githubusercontent.com/philtzjp/organizer-bot/$CHECKER_SHA/packages/conventions/skill/cli.mjs" -o "$RUNNER_TEMP/cli.mjs"
+          if [ -f .github/conventions.yml ]; then
+            echo "CONVENTIONS_PATH=$GITHUB_WORKSPACE/.github/conventions.yml" >> "$GITHUB_ENV"
+          else
+            curl -fsSL https://raw.githubusercontent.com/philtzjp/.github/main/conventions.yml -o "$RUNNER_TEMP/conventions.yml"
+            echo "CONVENTIONS_PATH=$RUNNER_TEMP/conventions.yml" >> "$GITHUB_ENV"
+          fi
+      - run: node "$RUNNER_TEMP/cli.mjs" github
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
