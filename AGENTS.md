@@ -86,7 +86,7 @@ Verified in a live desktop session on 2026-10-03:
 
 Match existing JavaScript and TypeScript: two-space indentation, single quotes, no semicolons, and trailing commas in multiline structures. Use `camelCase` for functions and variables, `UPPER_SNAKE_CASE` for constants, and kebab-case plugin directories. Keep runtime hooks in JavaScript. No formatter or linter is configured.
 
-Write user-facing docs in English as `README.md`, with a Japanese `README.ja.md` beside each, and change the two together; `reports/` keeps the same pair. Use English for comments, test descriptions, and commit messages. UI text and prompts are English by default; pr-relay and status-board also carry Japanese, in their per-locale tables in `register.js`.
+Write user-facing docs in English as `README.md`, with a Japanese `README.ja.md` beside each, and change the two together; `reports/` keeps the same pair. Use English for comments and test descriptions; commit messages follow the conventions below. UI text and prompts are English by default; pr-relay and status-board also carry Japanese, in their per-locale tables in `register.js`.
 
 Keep `hooks/register.js` free of dependencies and of imports from outside the plugin. Match the surrounding comment density: a comment says why, in full sentences. When behavior changes, update the tests, the plugin's `README.md` and `README.ja.md`, and its section of `CLAUDE.md` in the same change.
 
@@ -121,7 +121,7 @@ Add regression coverage for changed behavior, especially session restarts, store
 
 ## Commit & Pull Request Guidelines
 
-Follow history with short English imperative subjects, such as `Share readings through a key per session`. Use commit bodies to explain non-obvious behavior or tradeoffs.
+Write commit subjects and PR titles as `type(scope): 説明` in short Japanese, such as `fix(plugins): 再起動後にタイマーを止める`; the scope is the top-level directory changed, or `repo`. `.githooks/commit-msg` checks commits locally (enable it once per clone with `git config core.hooksPath .githooks`), and `.github/workflows/conventions.yml` checks Issues, PRs and pushes to `main` against the philtzjp conventions. Use commit bodies to explain non-obvious behavior or tradeoffs.
 
 PRs should describe the problem, resulting behavior, and validation performed. Link relevant issues when available; include screenshots or terminal examples for visible changes. Update both plugin READMEs (`README.md` and `README.ja.md`) when behavior or limitations change.
 
